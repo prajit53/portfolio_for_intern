@@ -1,0 +1,106 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Audex";
+  src: url("/fonts/audex-regular.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Audex";
+  src: url("/fonts/audex-italic.ttf") format("truetype");
+  font-weight: 100 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@theme {
+  --font-display: "Audex", "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-indigo-deep: #16115E;
+  --color-indigo-surface: #1E1875;
+  --color-indigo-royal: #3730AA;
+  --color-coral: #FF653F;
+  --color-amber: #FFC85C;
+}
+
+@layer base {
+  html {
+    background-color: #16115E;
+    color: #FAF7F2;
+    font-family: var(--font-sans);
+    letter-spacing: 0.01em;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+    font-synthesis: none;
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #FFC85C;
+    outline-offset: 3px;
+  }
+}
+
+/* Flat translucent Royal Indigo glass button (sharp borderless rectangle) */
+.btn-studio-glass {
+  background-color: rgba(55, 48, 170, 0.62);
+  border: 0;
+}
+
+.btn-studio-glass:hover {
+  background-color: rgba(55, 48, 170, 0.92);
+}
+
+@keyframes studio-reel {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-studio-reel {
+  display: flex;
+  width: max-content;
+  animation: studio-reel 42s linear infinite;
+}
+
+.animate-studio-reel:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-studio-reel {
+    animation: none;
+  }
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom Deep Indigo scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #16115E;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3730AA;
+  border-radius: 0px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FF653F;
+}
